@@ -30,3 +30,6 @@ crashlytics-build.properties
 /Assets/Scenes/SlumWorld.unity
 /Assets/Scenes/SlumWorld.unity.meta
 /Assets/Resources/HumanLibrary.asset*
+
+# Vercel local link
+.vercel/

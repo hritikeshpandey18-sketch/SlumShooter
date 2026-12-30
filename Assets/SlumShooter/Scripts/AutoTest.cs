@@ -305,6 +305,7 @@ public class AutoTest : MonoBehaviour
 
     void Update()
     {
+        if (GameFlow.Current == GameFlow.State.Paused) GameFlow.Instance.StartGame(); // a stray key press must not stall the test
         if (me == null) me = FindAnyObjectByType<PlayerController>();
         if (me != null && GameFlow.Current == GameFlow.State.Playing) me.GetComponent<Health>().Heal(1000f); // keep the tester alive
         float dt = Time.unscaledDeltaTime;

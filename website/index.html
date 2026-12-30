@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slum Shooter: take back the slum</title>
+<meta name="description" content="A small open-world third-person shooter set in a Mumbai-style slum. Free for Windows.">
+<meta property="og:title" content="Slum Shooter">
+<meta property="og:description" content="A developer wants this land for towers. You grew up here. Take back all six zones.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%2314110e'/><circle cx='32' cy='32' r='18' fill='none' stroke='%23ff8a1f' stroke-width='5'/><path d='M32 6v14M32 44v14M6 32h14M44 32h14' stroke='%23ff8a1f' stroke-width='5'/></svg>">
+<style>
+  :root {
+    --bg: #14110e; --panel: #1d1915; --line: #2e2822; --text: #efe7dc; --muted: #a89c8d;
+    --accent: #ff8a1f; --accent2: #ffb35c; --red: #d8402f;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  a { color: var(--accent2); }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(20,17,14,.86); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 28px; height: 60px; }
+  .logo { font-weight: 800; letter-spacing: .08em; color: var(--accent); text-decoration: none; font-size: 18px; }
+  nav .links { display: flex; gap: 22px; margin-left: auto; }
+  nav .links a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav .links a:hover { color: var(--text); }
+
+  .hero { position: relative; min-height: 88vh; display: flex; align-items: flex-end; overflow: hidden; }
+  .hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,17,14,.15) 0%, rgba(20,17,14,.35) 45%, var(--bg) 100%); }
+  .hero .wrap { position: relative; z-index: 1; padding-bottom: 72px; }
+  h1 { font-size: clamp(48px, 9vw, 104px); line-height: .95; margin: 0 0 18px; letter-spacing: .04em; color: var(--accent); text-shadow: 0 4px 30px rgba(0,0,0,.6); }
+  .tag { font-size: clamp(18px, 2.4vw, 24px); max-width: 640px; margin: 0 0 30px; color: #f6eee4; text-shadow: 0 2px 12px rgba(0,0,0,.7); }
+  .buttons { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 17px; transition: transform .12s, background .12s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--accent); color: #1a1208; }
+  .btn.primary:hover { background: var(--accent2); }
+  .btn.ghost { border: 1px solid rgba(255,255,255,.35); color: var(--text); background: rgba(0,0,0,.25); }
+  .small { color: var(--muted); font-size: 14px; }
+
+  section { padding: 84px 0; }
+  h2 { font-size: clamp(30px, 4vw, 42px); margin: 0 0 10px; }
+  .lead { color: var(--muted); max-width: 680px; margin: 0 0 40px; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .card h3 { margin: 0 0 8px; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .card .icon { font-size: 26px; margin-bottom: 10px; }
+
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .gallery figure { margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+  .gallery figure.wide { grid-column: span 2; }
+  .gallery img { width: 100%; aspect-ratio: 16/9; object-fit: cover; cursor: zoom-in; }
+  .gallery figcaption { padding: 10px 14px; color: var(--muted); font-size: 14px; }
+
+  .zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
+  .zone { display: flex; gap: 16px; align-items: flex-start; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .zone .dot { flex: none; width: 14px; height: 14px; border-radius: 4px; margin-top: 6px; }
+  .zone b { display: block; }
+  .zone span { color: var(--muted); font-size: 15px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  td { padding: 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { color: var(--muted); padding-right: 16px; }
+  kbd { display: inline-block; min-width: 26px; padding: 2px 8px; margin: 0 2px 3px 0; border: 1px solid #4a4037; border-bottom-width: 3px; border-radius: 6px; background: #241f1a; font: 600 13px/1.5 "Segoe UI", system-ui, sans-serif; text-align: center; color: var(--text); }
+
+  .gang { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .gang .card { border-top: 3px solid var(--red); }
+
+  .download { text-align: center; background: radial-gradient(ellipse at center, #2a1e12 0%, var(--bg) 70%); }
+  .download .buttons { justify-content: center; }
+  .req { display: inline-block; margin-top: 22px; color: var(--muted); font-size: 14.5px; text-align: left; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.92); display: none; align-items: center; justify-content: center; z-index: 50; cursor: zoom-out; padding: 20px; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-height: 100%; border-radius: 8px; }
+
+  @media (max-width: 760px) {
+    nav .links { display: none; }
+    .gallery { grid-template-columns: 1fr; }
+    .gallery figure.wide { grid-column: auto; }
+    .two { grid-template-columns: 1fr; }
+    section { padding: 60px 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">SLUM SHOOTER</a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#screens">Screenshots</a>
+      <a href="#zones">Zones</a>
+      <a href="#controls">Controls</a>
+      <a href="#download">Download</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <img class="bg" src="img/hero.jpg" alt="The main road of the slum at golden hour, with auto-rickshaws and fairy lights">
+  <div class="wrap">
+    <h1>SLUM<br>SHOOTER</h1>
+    <p class="tag">A developer wants this land for towers and has hired a gang to clear it. You grew up here. Take back all six zones.</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://github.com/hritikeshpandey18-sketch/SlumShooter/releases/latest">&#11015; Download for Windows</a>
+      <a class="btn ghost" href="https://github.com/hritikeshpandey18-sketch/SlumShooter">View source on GitHub</a>
+    </div>
+    <p class="small" style="margin-top:14px">Free · Windows 64-bit · ~160 MB · no install</p>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2>A small open world, packed tight</h2>
+    <p class="lead">A third-person shooter set in a crowded Mumbai-style slum: narrow lanes, tin roofs, blue tarps, auto-rickshaws and a local train, all at golden hour.</p>
+    <div class="features">
+      <div class="card"><div class="icon">&#127961;</div><h3>Six zones to liberate</h3><p>Clear every gang member from a zone to free it. Free all five to open the gate to the Tower Site.</p></div>
+      <div class="card"><div class="icon">&#128299;</div><h3>Six guns, plus street weapons</h3><p>Pistol, SMG, rifle, shotgun, sniper and LMG. A cricket bat or iron rod up close, Molotovs and smoke grenades.</p></div>
+      <div class="card"><div class="icon">&#129504;</div><h3>A gang that fights smart</h3><p>Flankers, chargers, snipers on the rooftops with laser sights, and a boss. Smoke blinds them; noise draws them in.</p></div>
+      <div class="card"><div class="icon">&#128746;</div><h3>A living slum</h3><p>Residents going about their day who scatter when shooting starts, drivable auto-rickshaws and a train every 45 seconds.</p></div>
+      <div class="card"><div class="icon">&#127891;</div><h3>Easy to pick up</h3><p>A step-by-step tutorial teaches every button by having you do it. Vault over low walls, slide past obstacles.</p></div>
+      <div class="card"><div class="icon">&#9889;</div><h3>Runs smoothly on laptops</h3><p>Auto graphics hold a steady 60 fps on a laptop with an RTX 3050, and drop to a steady 30 on battery.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens" style="padding-top:20px">
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <p class="lead">Taken in the game. Click to enlarge.</p>
+    <div class="gallery">
+      <figure class="wide"><img src="img/aerial.jpg" alt="Aerial view over the whole slum, towers behind" loading="lazy"><figcaption>The whole slum from above: six zones around the Main Road, the towers waiting behind.</figcaption></figure>
+      <figure><img src="img/shot1.jpg" alt="Gameplay screenshot" loading="lazy"><figcaption>Main Road at golden hour.</figcaption></figure>
+      <figure><img src="img/shot2.jpg" alt="Gameplay screenshot" loading="lazy"><figcaption>Potters' Quarter.</figcaption></figure>
+      <figure><img src="img/shot3.jpg" alt="Gameplay screenshot" loading="lazy"><figcaption>Recycling Yards.</figcaption></figure>
+      <figure><img src="img/shot4.jpg" alt="Gameplay screenshot" loading="lazy"><figcaption>The gate to the Tower Site.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="zones">
+  <div class="wrap">
+    <h2>The six zones</h2>
+    <p class="lead">Each one plays differently.</p>
+    <div class="zones">
+      <div class="zone"><div class="dot" style="background:#c9a25a"></div><div><b>Main Road</b><span>Autos, market stalls, crowds and the yellow loader. The spine of the slum.</span></div></div>
+      <div class="zone"><div class="dot" style="background:#b8643a"></div><div><b>Potters' Quarter</b><span>Kilns whose smoke hides you, and stacks of clay pots.</span></div></div>
+      <div class="zone"><div class="dot" style="background:#3d6d93"></div><div><b>Recycling Yards</b><span>Mountains of white sacks, plastic-bale walls, scrap heaps.</span></div></div>
+      <div class="zone"><div class="dot" style="background:#6b4f86"></div><div><b>Workshop Lanes</b><span>A maze of narrow alleys with cloth hung overhead. The iron rod is somewhere here.</span></div></div>
+      <div class="zone"><div class="dot" style="background:#2f7a6c"></div><div><b>Railway Edge</b><span>Homes against the tracks. The train sounds its horn before it comes through.</span></div></div>
+      <div class="zone"><div class="dot" style="background:#9b3a32"></div><div><b>Tower Site</b><span>Opens last. The Don waits among the bamboo scaffolding.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <h2>The gang</h2>
+    <p class="lead">Every gang member wears something red, so you can tell them from the residents.</p>
+    <div class="gang">
+      <div class="card"><h3>Thug</h3><p>White vest, checked lungi, red bandana. Pistol.</p></div>
+      <div class="card"><h3>Runner / The Fighter</h3><p>Fast and flanks you. SMG.</p></div>
+      <div class="card"><h3>Gunman</h3><p>Chest rig, keeps his distance and strafes. Rifle.</p></div>
+      <div class="card"><h3>Bruiser</h3><p>Charges straight at you. Shotgun.</p></div>
+      <div class="card"><h3>The Shadow</h3><p>Hooded and masked, on high ground. A red laser shows where he aims.</p></div>
+      <div class="card"><h3>The Don</h3><p>Floral shirt, gold chain, LMG. The boss.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="controls">
+  <div class="wrap two">
+    <div>
+      <h2>Controls</h2>
+      <table>
+        <tr><td>Move · sprint · jump</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> · <kbd>Shift</kbd> · <kbd>Space</kbd></td></tr>
+        <tr><td>Look · shoot · aim</td><td>Mouse · left click · right click</td></tr>
+        <tr><td>Reload · switch gun</td><td><kbd>R</kbd> · <kbd>1</kbd>–<kbd>6</kbd>, <kbd>Q</kbd> or wheel</td></tr>
+        <tr><td>Bat · Molotov · smoke</td><td><kbd>F</kbd> · <kbd>G</kbd> · <kbd>T</kbd></td></tr>
+        <tr><td>Drive an auto</td><td><kbd>E</kbd> to get in or out</td></tr>
+        <tr><td>Pause · graphics · frame lock</td><td><kbd>Esc</kbd> · <kbd>F2</kbd> · <kbd>F3</kbd></td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>How it's made</h2>
+      <p class="lead" style="margin-bottom:16px">Built by one person in Unity 6 with the Universal Render Pipeline. Almost everything is generated by code:</p>
+      <table>
+        <tr><td>Buildings, autos, train, guns, people</td><td>Procedural meshes</td></tr>
+        <tr><td>Fabrics, faces, signs, dirt</td><td>Procedural textures, plus CC0 scans from Poly Haven</td></tr>
+        <tr><td>Light and atmosphere</td><td>Baked lighting, exponential fog, bloom, colour grading</td></tr>
+        <tr><td>Thousands of small props</td><td>GPU instancing</td></tr>
+        <tr><td>Puddles and gutters</td><td>Planar reflections</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="download">
+  <div class="wrap">
+    <h2>Play it now</h2>
+    <p class="lead" style="margin:0 auto 30px">Free. Download, unzip and run <b>SlumShooter.exe</b>. Click <b>TUTORIAL</b> on the title screen to learn the controls.</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://github.com/hritikeshpandey18-sketch/SlumShooter/releases/latest">&#11015; Download for Windows</a>
+      <a class="btn ghost" href="https://github.com/hritikeshpandey18-sketch/SlumShooter">Source code</a>
+    </div>
+    <div class="req">
+      <b>Needs:</b> Windows 10 or 11 (64-bit), a graphics card from the last ~6 years, 8 GB RAM.<br>
+      Windows may warn that the game is from an unknown publisher: click <i>More info → Run anyway</i>.<br>
+      On a laptop, keep it plugged in for the smoothest play.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Slum Shooter · a fictional place inspired by Mumbai's slums</span>
+    <span>Textures &amp; sky: <a href="https://polyhaven.com">Poly Haven</a> (CC0) · Made with Unity</span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('.gallery img').forEach(img => img.addEventListener('click', () => {
+    lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open');
+  }));
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>
