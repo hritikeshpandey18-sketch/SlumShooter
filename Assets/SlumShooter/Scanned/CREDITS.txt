@@ -1,0 +1,14 @@
+Textures and sky from Poly Haven (polyhaven.com), CC0 public domain.
+Plaster: white_plaster_rough_02
+Brick: slumped_mortar_brick
+BrickDark: random_bricks_thick
+Tin: metal_plate_02
+TinRust: rusty_metal_sheet
+Dirt: dry_ground_01
+Road: asphalt_03
+Lane: dirty_concrete
+Concrete: concrete_wall_006
+Wood: wood_plank_wall
+Shutter: rusty_metal_shutter
+Clay: clay_plaster
+Sky: sunset_jhbcentral

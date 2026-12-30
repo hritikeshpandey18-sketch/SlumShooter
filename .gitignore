@@ -1,0 +1,32 @@
+# Unity cache and local files
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Bb]uilds/
+/[Bb]uild/
+/Screenshots/
+/AgentScripts/
+*.csproj
+*.sln
+*.slnx
+*.pidb
+*.suo
+*.user
+*.userprefs
+.vs/
+.vscode/
+.idea/
+*.apk
+*.aab
+crashlytics-build.properties
+
+# Generated from code by the world builder (SlumShooter > Rebuild World + Bake Lighting)
+/Assets/SlumShooter/Generated/
+/Assets/SlumShooter/Generated.meta
+/Assets/Scenes/SlumWorld/
+/Assets/Scenes/SlumWorld.meta
+/Assets/Scenes/SlumWorld.unity
+/Assets/Scenes/SlumWorld.unity.meta
+/Assets/Resources/HumanLibrary.asset*

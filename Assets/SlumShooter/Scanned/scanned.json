@@ -1,0 +1,54 @@
+{
+ "Plaster": {
+  "id": "white_plaster_rough_02",
+  "metres": 1.0
+ },
+ "Brick": {
+  "id": "slumped_mortar_brick",
+  "metres": 1.7699999809265137
+ },
+ "BrickDark": {
+  "id": "random_bricks_thick",
+  "metres": 1.0
+ },
+ "Tin": {
+  "id": "metal_plate_02",
+  "metres": 2.0
+ },
+ "TinRust": {
+  "id": "rusty_metal_sheet",
+  "metres": 1.9999996423721313
+ },
+ "Dirt": {
+  "id": "dry_ground_01",
+  "metres": 4.0
+ },
+ "Road": {
+  "id": "asphalt_03",
+  "metres": 2.049999713897705
+ },
+ "Lane": {
+  "id": "dirty_concrete",
+  "metres": 3.0
+ },
+ "Concrete": {
+  "id": "concrete_wall_006",
+  "metres": 2.0
+ },
+ "Wood": {
+  "id": "wood_plank_wall",
+  "metres": 1.0
+ },
+ "Shutter": {
+  "id": "rusty_metal_shutter",
+  "metres": 1.8999998569488525
+ },
+ "Metal": {
+  "id": "rusty_painted_metal",
+  "metres": 2.200000047683716
+ },
+ "Clay": {
+  "id": "clay_plaster",
+  "metres": 1.9999996423721313
+ }
+}
